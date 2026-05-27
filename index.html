@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow & Solanaceae | The Ethnobotany of Datura</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --bg-color: #080808;
+            --text-main: #e4e4e4;
+            --text-muted: #999999;
+            --accent: #ffffff;
+            --card-bg: rgba(15, 15, 15, 0.8);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* WebGL Background Canvas */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* Typography & Layout */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(8,8,8,1) 100%);
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            max-width: 600px;
+            text-transform: uppercase;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Editorial Section Layout */
+        section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 15vh;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Alternate layout for even sections */
+        section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .content-block {
+            flex: 1;
+            padding: 50px;
+        }
+
+        .image-block {
+            flex: 1;
+            height: 100%;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--accent);
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background-color: #050505;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            h1 { font-size: 3rem; }
+            section {
+                flex-direction: column !important;
+            }
+            .image-block {
+                width: 100%;
+                min-height: 300px;
+            }
+            .content-block {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="webgl-container"></div>
+
+    <header>
+        <h1>Datura</h1>
+        <div class="subtitle">Shadow & Solanaceae | An Ethnobotanical Profile</div>
+    </header>
+
+    <main>
+        <section>
+            <div class="image-block" style="background-image: url('https://images.unsplash.com/photo-1740847662208-aafd4a44db7a?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZGF0dXJhfGVufDB8fDB8fHww');"></div>
+            <div class="content-block">
+                <h2>Identification & Habitat</h2>
+                <p>In the arid expanses of the Americas, a striking nocturnal bloom unfurls. Characterized by its sprawling, jagged leaves, distinctive trumpet-shaped flowers, and heavily armored, spiky seed pods, Datura is a plant of undeniable, stark beauty.</p>
+                <p>It favors dry, warm climates, waiting for the harsh heat of the day to pass before opening its bright white petals to the moonlight, attracting specialized nocturnal pollinators like the sphinx moth.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="image-block" style="background-image: url('https://images.unsplash.com/photo-1559572059-1a3d3857a97e?q=80&w=1746&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+            <div class="content-block">
+                <h2>Ethnobotanical Context</h2>
+                <p>For thousands of years, Datura has held a profound place in the ethnobotanical history of North America. For Indigenous peoples—such as the Chumash of California and the Zuni of the Southwest—this was not merely a plant, but a potent, respected entity deeply woven into their cosmology and daily survival.</p>
+                <p>Often viewed as a powerful teacher or spirit guide, its presence in ancient settlement sites and depictions in ancient rock art highlight its central role in early American cultures.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="image-block" style="background-image: url('https://images.unsplash.com/photo-1592327102566-876a7919586e?q=80&w=1548&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+            <div class="content-block">
+                <h2>Medicinal vs. Sacred Use</h2>
+                <p>Its power is inherently dual. Carefully prepared as a poultice, it served as a crucial traditional anesthetic for setting bones or treating severe localized pain. </p>
+                <p>Yet, its most restricted use was in spiritual vision quests. Driven by powerful tropane alkaloids—specifically scopolamine and atropine—its internal consumption was highly dangerous. It required the profound expertise of trained healers and shamans to navigate its intense toxicity and guide the initiate safely through the resulting delirium.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="image-block" style="background-image: url('https://images.unsplash.com/photo-1759414865225-d45408bb3c2b?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+            <div class="content-block">
+                <h2>The Impact of Urbanization</h2>
+                <p>Today, the landscape has shifted. Datura is a pioneer species, uniquely adapted to thrive in "disturbed soils." It flourishes on highway shoulders, at the edges of agricultural fields, and in vacant urban lots.</p>
+                <p>As concrete spreads, this once highly revered sacred ally has adapted to survive alongside human sprawl. However, without the cultural context of its past, it has been largely recast in the modern eye as a feared, noxious weed rather than a respected botanical companion.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="image-block" style="background-image: url('https://images.unsplash.com/photo-1632530419667-504d5bad18be?q=80&w=1744&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
+            <div class="content-block">
+                <h2>A Complex Legacy</h2>
+                <p>Whether growing beside ancient canyons or pushing through cracked pavement, Datura remains unchanged. It stands as a quiet, resilient reminder of the enduring power of nature.</p>
+                <p>Its continued presence asks us to remember the fine, necessary line between profound respect and fatal consequence, honoring a history where humanity and powerful plants existed in careful, knowledgeable balance.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Exploring the intersection of human history and powerful botanicals.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // WebGL Setup using Three.js for ethereal background
+        const container = document.getElementById('webgl-container');
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        // Abstract representation (A spiky, glowing Icosahedron representing a seed pod)
+        const geometry = new THREE.IcosahedronGeometry(2.5, 1);
+        
+        const positionAttribute = geometry.getAttribute('position');
+        const vertex = new THREE.Vector3();
+        for (let i = 0; i < positionAttribute.count; i++) {
+            vertex.fromBufferAttribute(positionAttribute, i);
+            if (Math.random() > 0.6) {
+                vertex.multiplyScalar(1 + Math.random() * 0.4);
+            }
+            positionAttribute.setXYZ(i, vertex.x, vertex.y, vertex.z);
+        }
+        geometry.computeVertexNormals();
+
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x555555, 
+            wireframe: true,
+            transparent: true,
+            opacity: 0.15
+        });
+        
+        const daturaAbstract = new THREE.Mesh(geometry, material);
+        scene.add(daturaAbstract);
+
+        // Internal glowing core
+        const coreGeometry = new THREE.SphereGeometry(1.8, 32, 32);
+        const coreMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.03
+        });
+        const core = new THREE.Mesh(coreGeometry, coreMaterial);
+        scene.add(core);
+
+        camera.position.z = 7;
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            daturaAbstract.rotation.x += 0.0005;
+            daturaAbstract.rotation.y += 0.001;
+            
+            core.rotation.y -= 0.0005;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle Window Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            daturaAbstract.position.y = scrollY * 0.003;
+            daturaAbstract.rotation.z = scrollY * 0.0005;
+        });
+    </script>
+</body>
+</html>
